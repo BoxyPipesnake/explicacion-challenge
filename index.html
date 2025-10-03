@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafío: ¿Lloverá en mi Desfile?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm & welcoming -->
+    <!-- Application Structure Plan: The SPA follows a narrative structure to explain the hackathon challenge. It begins with a strong header, then explains the 'What' (the core idea) using a clear flow diagram. It moves to the 'Why' (the purpose), contrasting 'Forecast vs. Probability'. The 'Impact' section uses a donut chart to show the target audience and a key stat to highlight a use case. Finally, 'Data in Action' presents a tangible example with a bar chart. This top-down, narrative flow was chosen to guide the user from the general concept to a specific, practical example, making the challenge's value proposition easy to grasp. -->
+    <!-- Visualization & Content Choices: 
+        1. User Flow Diagram: Report Info -> User interaction flow. Goal -> Organize. Viz -> HTML/CSS Diagram. Interaction -> Static. Justification -> A simple, clean visual flow is more effective than a text list for explaining a process. Library -> Tailwind CSS. Confirmed NO SVG/Mermaid.
+        2. Forecast vs. Probability: Report Info -> Core distinction of the challenge. Goal -> Compare. Viz -> Side-by-side text cards. Interaction -> Static. Justification -> A direct comparison in a two-column layout is the clearest way to present contrasting ideas. Library -> Tailwind CSS. Confirmed NO SVG/Mermaid.
+        3. Target Audience: Report Info -> List of potential users. Goal -> Compare (Composition). Viz -> Donut Chart. Interaction -> Hover tooltips. Justification -> A donut chart is excellent for showing the proportional breakdown of a whole, making the diverse audience clear at a glance. Library -> Chart.js. Confirmed NO SVG.
+        4. Mock Data Output: Report Info -> Example of translated NASA data. Goal -> Inform. Viz -> Bar Chart. Interaction -> Hover tooltips. Justification -> A bar chart provides a straightforward way to compare the probabilities of different weather conditions, simulating the output of the proposed application. Library -> Chart.js. Confirmed NO SVG. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-6xl font-black section-title tracking-tighter">¿Lloverá en mi Desfile?</h1>
+            <p class="mt-4 text-xl md:text-2xl max-w-3xl mx-auto" style="color: #81b29a;">Un desafío para convertir datos históricos de la NASA en una herramienta de planificación para el futuro.</p>
+        </header>
+
+        <main class="space-y-20">
+
+            <section id="the-challenge">
+                <div class="text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold section-title">El Desafío: ¿Qué Construir? 🤔</h2>
+                    <p class="mt-4 text-lg max-w-2xl mx-auto">
+                        Crear una aplicación de planificación a largo plazo, no un simple pronóstico. La herramienta debe usar décadas de datos de la NASA para calcular la probabilidad histórica de condiciones climáticas para cualquier lugar y fecha.
+                    </p>
+                </div>
+                <div class="mt-12 card p-8">
+                    <h3 class="text-2xl font-bold text-center section-title">Flujo de la Aplicación</h3>
+                    <div class="mt-8 flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8">
+                        <div class="text-center flex flex-col items-center p-4">
+                            <span class="text-5xl">📍</span>
+                            <span class="mt-2 text-lg font-bold">1. Elegir Ubicación</span>
+                            <p class="text-sm">El usuario selecciona un punto en el mapa.</p>
+                        </div>
+                        <div class="text-4xl font-thin accent-text transform md:rotate-0 rotate-90">→</div>
+                        <div class="text-center flex flex-col items-center p-4">
+                            <span class="text-5xl">📅</span>
+                            <span class="mt-2 text-lg font-bold">2. Seleccionar Fecha</span>
+                            <p class="text-sm">Define un día o rango de fechas futuro.</p>
+                        </div>
+                        <div class="text-4xl font-thin accent-text transform md:rotate-0 rotate-90">→</div>
+                        <div class="text-center flex flex-col items-center p-4">
+                            <span class="text-5xl">📊</span>
+                            <span class="mt-2 text-lg font-bold">3. Obtener Probabilidad</span>
+                            <p class="text-sm">Recibe un análisis basado en datos históricos.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="the-purpose">
+                 <div class="text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold section-title">El Propósito: ¿Por Qué es Importante? 💡</h2>
+                    <p class="mt-4 text-lg max-w-2xl mx-auto">
+                       Este reto llena un vacío crucial que los pronósticos tradicionales no pueden cubrir, empoderando la planificación informada y la mitigación de riesgos.
+                    </p>
+                </div>
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="card p-8 border-l-4 border-[#e07a5f]">
+                        <h3 class="text-2xl font-bold section-title">Pronóstico Tradicional</h3>
+                        <p class="mt-4">Se enfoca en predecir el tiempo exacto para los próximos 1-14 días. Su fiabilidad disminuye drásticamente a largo plazo.</p>
+                        <p class="mt-6 text-4xl font-black accent-text text-center">"¿Lloverá mañana?"</p>
+                    </div>
+                     <div class="card p-8 border-l-4 border-[#81b29a]">
+                        <h3 class="text-2xl font-bold section-title">Planificación Probabilística</h3>
+                        <p class="mt-4">Analiza décadas de datos para informar cómo ha sido el clima en el pasado en una fecha específica, ofreciendo una base estadística sólida.</p>
+                        <p class="mt-6 text-4xl font-black text-center" style="color: #81b29a;">"¿Qué tan lluvioso suele ser este mes?"</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="the-impact">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="card p-8">
+                         <h3 class="text-2xl font-bold text-center section-title">¿Quién se Beneficia?</h3>
+                         <p class="mt-2 text-center">La herramienta está pensada para un público diverso que necesita planificar con antelación.</p>
+                         <div class="chart-container mt-4">
+                            <canvas id="audienceChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold section-title">Mitigación de Riesgos</h3>
+                        <p class="mt-2 text-lg">Conocer las probabilidades ayuda a evitar sorpresas costosas.</p>
+                        <div class="mt-6 card p-8 bg-[#3d405b] text-white">
+                            <p class="text-sm font-bold uppercase tracking-widest" style="color: #f2cc8f;">Caso de Uso: Boda en la Playa en Julio</p>
+                            <p class="mt-4 text-6xl font-black text-white">80%</p>
+                            <p class="mt-2 text-xl font-bold">de probabilidad histórica de vientos fuertes.</p>
+                            <p class="mt-4" style="color: #f4f1de;">Esta información permite a los planificadores alquilar carpas resistentes o considerar una ubicación alternativa, salvando el evento.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="data-in-action">
+                <div class="text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold section-title">Datos en Acción: Un Ejemplo Práctico 📈</h2>
+                    <p class="mt-4 text-lg max-w-3xl mx-auto">
+                        La aplicación no solo mostraría números, sino que los traduciría a términos comprensibles. A continuación, un ejemplo de cómo se podría visualizar la probabilidad de diferentes condiciones para un festival al aire libre en la primera semana de agosto.
+                    </p>
+                </div>
+                <div class="mt-12 card p-8">
+                     <div class="chart-container" style="height: 28rem; max-height: 450px;">
+                        <canvas id="weatherProbChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        
+        <footer class="mt-20 text-center">
+            <p class="text-lg font-bold section-title">Transformando la planificación de eventos con ciencia de datos accesible.</p>
+            <p class="mt-2 text-gray-500">Un proyecto del NASA International Space Apps Challenge.</p>
+        </footer>
+    </div>
+
+<script src="main.js"></script>
+
+</body>
+</html>
+
